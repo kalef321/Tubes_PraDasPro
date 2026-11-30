@@ -4,6 +4,7 @@
 #include "hutang.h"
 #include "rekomendasi.h"
 #include "keuangan.h"
+#include "todolist.h"
 
 int main() {
     srand(time(0));
@@ -15,10 +16,15 @@ int main() {
     catatanHutang daftar[10];
     int jumlahCatatan = 0;
 
-    /* Variabel pendukung untuk fitur keuangan (sesuaikan dengan keuangan.h) */
+    /* Variabel pendukung untuk fitur keuangan */
     float pengeluaran[50];
     float totalPengeluaran = 0;
     int jumlahPengeluaran = 0;
+
+    /* Variabel pendukung untuk fitur To-Do List (INI YANG TADI KURANG) */
+    char listTugas[5][100];
+    int status[5] = {0};
+    int jumlahTugas = 0;
 
     printf("+==========================================+\n");
     printf("|        PROGRAM SURVIVE ANAK KOST         |\n");
@@ -57,6 +63,7 @@ int main() {
         printf("| [1] Kelola Hutang Piutang                |\n");
         printf("| [2] Rekomendasi Makanan                  |\n");
         printf("| [3] Kelola Keuangan Mingguan             |\n");
+        printf("| [4] To-Do List                           |\n");
         printf("| [0] Keluar                               |\n");
         printf("+==========================================+\n");
         printf("Pilihan Anda >> ");
@@ -70,8 +77,10 @@ int main() {
                 rekomendasiMakanan(UangSaku);
                 break;
             case 3:
-                /* PERHATIAN: Sesuaikan argumen di bawah ini dengan parameter fungsi di keuangan.h */
                 kelolaKeuangan(&UangSaku, pengeluaran, &totalPengeluaran);
+                break;
+            case 4:
+                toDoList(listTugas, status, &jumlahTugas);
                 break;
             case 0:
                 printf("\n[!] Terima Kasih Telah Menggunakan Program Ini.\n");
