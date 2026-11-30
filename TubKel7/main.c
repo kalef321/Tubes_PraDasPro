@@ -1,5 +1,8 @@
 #include <stdio.h>
 #include "hutang.h"
+#include <stdlib.h>
+#include <time.h>
+#include "rekomendasi.h"
 
 int main() {
     char nama[100], nim[20], jurusan[50];
@@ -42,6 +45,7 @@ int main() {
         printf("\n+==========================================+\n");
         printf("|           MENU UTAMA ANAK KOST           |\n");
         printf("+==========================================+\n");
+        printf("| [2] Rekomendasi Makanan                   |\n");
         printf("| [1] Kelola Hutang Piutang                |\n");
         printf("| [0] Keluar                               |\n");
         printf("+==========================================+\n");
@@ -49,6 +53,9 @@ int main() {
         scanf("%d", &opsi);
 
         switch (opsi) {
+            case 2:
+                rekomendasiMakanan(UangSaku);
+                break;
             case 1:
                 kelolaHutangPiutang(daftar, &jumlahCatatan);
                 break;
