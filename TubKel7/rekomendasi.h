@@ -36,6 +36,9 @@ void rekomendasiMakanan(float saldosaatini) {
         printf("- Pecel Lele\n");
         printf("Status: Mulai berhemat.\n");
     } 
+    else if(saldosaatini<=0){
+        printf("Saldo anda habis/minus, silahkan isi saldo terlebih dahulu.\n");
+    }
     else {
         printf("- Mie Instan\n");
         printf("- Telur Rebus\n");
