@@ -1,3 +1,6 @@
+#ifndef TODOLIST_H
+#define TODOLIST_H
+
 #include <stdio.h>
 
 /*
@@ -29,7 +32,7 @@ int bacaAngka(char pesan[], int batasBawah, int batasAtas) {
     int digit;
     int valid;
 
-    do {
+    do { 
         angka = 0;
         valid = 1;
 
@@ -117,6 +120,34 @@ int namaKosong(char nama[]) {
 
 /*
  * ==========================================================
+ * FUNGSI MENGHITUNG JUMLAH KATA
+ * ==========================================================
+ * Menghitung kata berdasarkan pemisah spasi atau tab.
+ * Spasi berulang tidak dihitung sebagai kata tambahan.
+ */
+int hitungKata(char nama[]) {
+    int i = 0;
+    int jumlahKata = 0;
+    int diDalamKata = 0;
+
+    while (nama[i] != '\0') {
+        if (nama[i] != ' ' && nama[i] != '\t') {
+            if (diDalamKata == 0) {
+                jumlahKata++;
+                diDalamKata = 1;
+            }
+        } else {
+            diDalamKata = 0;
+        }
+
+        i++;
+    }
+
+    return jumlahKata;
+}
+
+/*
+ * ==========================================================
  * FUNGSI 2: TO-DO LIST ANAK KOST
  * ==========================================================
  * Fitur:
@@ -130,6 +161,7 @@ void toDoList(char listTugas[5][100], int *status, int *jumlahTugas) {
     int i;
     int nomorTugas;
     int kosong;
+    int jumlahKata;
 
     do {
         /* Menampilkan menu To-Do List. */
@@ -201,6 +233,15 @@ void toDoList(char listTugas[5][100], int *status, int *jumlahTugas) {
                             if (namaKosong(listTugas[*jumlahTugas]) == 1) {
                                 kosong = 1;
                                 printf("Nama tugas tidak boleh kosong!\n");
+                            } else {
+                                /* Menghitung jumlah kata dalam nama tugas. */
+                                jumlahKata = hitungKata(listTugas[*jumlahTugas]);
+
+                                /* Nama tugas harus terdiri dari minimal 2 kata. */
+                                if (jumlahKata < 2) {
+                                    kosong = 1;
+                                    printf("Tugas apa woy? Masukkan tugas minimal 2 kata!\n");
+                                }
                             }
                         }
                     } while (kosong == 1);
@@ -242,3 +283,5 @@ void toDoList(char listTugas[5][100], int *status, int *jumlahTugas) {
         }
     } while (pilihan != 0);
 }
+
+#endif /* TODOLIST_H */
