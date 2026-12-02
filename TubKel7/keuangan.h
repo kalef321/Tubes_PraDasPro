@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 
-// Fungsi untuk mengelola keuangan selama 7 hari
+// Fungsi untuk mengelola keuangan selama 7 har
 void kelolaKeuangan(float *saldoUtama, float pengeluaran[],
                     float *totalPengeluaran) {
 
