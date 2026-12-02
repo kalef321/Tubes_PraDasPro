@@ -1,0 +1,17 @@
+========================================
+       LAPORAN KEUANGAN ANAK KOST       
+========================================
+Nama Anak Kost : qqqqqqqqqq
+NIM            : 123456789
+
+RIWAYAT PENGELUARAN MINGGUAN
+Senin : Rp 111111112.00
+Selasa : Rp 111111.00
+Rabu : Rp 1111111.00
+Kamis : Rp 11111.00
+Jumat : Rp 111111.00
+Sabtu : Rp 1111111.00
+Minggu : Rp 11111.00
+
+Total Keluar : Rp 113577784.00
+Sisa Uang    : Rp -113576672.00
