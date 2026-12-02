@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 
-// Fungsi untuk mengelola keuangan selama 7 hari
+// Fungsi untuk mengelola keuangan selama 7 har
 void kelolaKeuangan(float *saldoUtama, float pengeluaran[],
                     float *totalPengeluaran) {
 
@@ -27,15 +27,29 @@ void kelolaKeuangan(float *saldoUtama, float pengeluaran[],
 
     // Input pengeluaran selama 7 hari
     for (i = 0; i < 7; i++) {
+        while (1) {
+            char input[100];
+            char tambahan;
 
-        printf("\nHari ke-%d (%s) : Rp ",
-               i + 1, namaHari[i]);
+            printf("\nHari ke-%d (%s) : Rp ", i + 1, namaHari[i]);
 
-        scanf("%f", &pengeluaran[i]);
+            if(fgets(input, sizeof(input), stdin) == NULL) {
+                continue;
+            }
 
+            if (sscanf(input, " %f %c", &pengeluaran[i], &tambahan) != 1 || pengeluaran[i] < 0) {
+                printf("[!] Input tidak valid! Masukkan angka positif >= 0.\n");
+
+                continue;
+            }
+
+            break;
+        }
+    
         // Menjumlahkan seluruh pengeluaran
         *totalPengeluaran += pengeluaran[i];
     }
+
 
     // Menghitung sisa uang saku
     *saldoUtama -= *totalPengeluaran;
@@ -60,10 +74,12 @@ void kelolaKeuangan(float *saldoUtama, float pengeluaran[],
            *saldoUtama);
 
     // Mengecek kondisi keuangan
-    if (*saldoUtama >= 50000) {
-        printf("[OK] Status Keuangan Aman. Tetap bijak!\n");
+    if (*saldoUtama < 0) {
+        printf("[!] PERINGATAN! Saldo minus. Pengeluaran melebihi uang saku!\n");
+    } else if (*saldoUtama >= 50000) {
+        printf("[OK] Status keuangan aman. Tetap bijak!\n");
     } else {
-        printf("[!] Status Keuangan Menipis. Hemat pengeluaran!\n");
+        printf("[!] Status keuangan menipis. Hemat pengeluaran!\n");
     }
 }
 
