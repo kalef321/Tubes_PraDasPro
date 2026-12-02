@@ -87,16 +87,16 @@ void kelolaHutangPiutang(catatanHutang daftar[], int *jumlahCatatan){
                 printf("\n+============================================+\n");
                 printf("|           DAFTAR HUTANG PIUTANG            |\n");
                 printf("+============================================+\n");
-                printf("+--+----------------+---------+-------+------+\n");
-                printf("|No|Nama            |Jumlah   |Tipe   |Status|\n");
-                printf("+--+----------------+---------+-------+------+\n");
+                printf("+--+---------------------------------------------------+---------+-------+------+\n");
+                printf("|%-2s|%-51s|%-9s|%-7s|%-6s|\n", "No", "Nama", "Jumlah", "Tipe", "Status");
+                printf("+--+---------------------------------------------------+---------+-------+------+\n");
 
                 // Tampilkan setiap catatan dan kumpulkan total per jenis.
                 for(int i = 0; i < *jumlahCatatan; i++){
                     char *labelTipe = (daftar[i].tipe == 1) ? "Hutang" : "Piutang";
                     char *labelStatus = (daftar[i].status == 1) ? "Lunas" : "Belum";
 
-                    printf("|%-2d|%-16s|%-9d|%-7s|%-6s|\n", i+1, daftar[i].nama, daftar[i].jumlah, labelTipe, labelStatus);
+                    printf("|%-2d|%-51s|%-9d|%-7s|%-6s|\n", i+1, daftar[i].nama, daftar[i].jumlah, labelTipe, labelStatus);
 
                     // Catatan lunas tidak dimasukkan ke ringkasan tanggungan.
                     if(daftar[i].status == 0){
@@ -107,7 +107,7 @@ void kelolaHutangPiutang(catatanHutang daftar[], int *jumlahCatatan){
                         }
                     }
                 }
-                printf("+--+----------------+---------+-------+------+\n");
+                printf("+--+---------------------------------------------------+---------+-------+------+\n");
 
                 printf("\nRINGKASAN TANGGUNGAN (BELUM LUNAS)\n");
                 printf("- Hutang Kamu ke Orang Lain\t: %d\n", totalHutang);
